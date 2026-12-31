@@ -1,0 +1,96 @@
+/* RebelRut identity: the palette and typefaces of the game. */
+@font-face { font-family: "Cinzel"; src: url("assets/fonts/Cinzel-Variable.ttf") format("truetype"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("assets/fonts/SourceSans3-Variable.ttf") format("truetype"); font-weight: 200 900; font-display: swap; }
+
+:root {
+  --night: #08030f;
+  --panel: #160826;
+  --panel-deep: #0f051b;
+  --gold: #ffc257;
+  --pale: #ffebb3;
+  --text: #f0e6f7;
+  --muted: #b8a8cc;
+  --crimson: #9e1424;
+  --warning: #ffa86b;
+  --line: rgba(255, 194, 87, .28);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: radial-gradient(120% 60% at 50% 0%, #2a0d48 0%, var(--night) 62%) no-repeat, var(--night);
+  color: var(--text);
+  font: 400 1.0625rem/1.65 "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+
+a { color: var(--gold); text-underline-offset: .2em; }
+a:hover { color: var(--pale); }
+a:focus-visible { outline: 3px solid var(--pale); outline-offset: 3px; border-radius: 4px; }
+[hidden] { display: none !important; }
+
+.skip { position: absolute; left: -999rem; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 2; background: var(--panel); padding: .5rem 1rem; }
+
+.brand { display: flex; flex-direction: column; align-items: center; gap: .25rem; padding: 2.5rem 1rem 1rem; }
+.emblem { width: 96px; height: 96px; }
+.wordmark { width: min(340px, 82vw); height: auto; }
+
+.languages {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; justify-content: center; gap: .75rem;
+  padding: .75rem 1rem;
+  background: rgba(8, 3, 15, .94);
+  border-bottom: 1px solid var(--line);
+}
+.languages a {
+  min-width: 8.5rem; min-height: 2.75rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line); border-radius: 999px;
+  font-weight: 600; text-decoration: none; color: var(--pale);
+}
+.languages a[aria-current="true"] { background: var(--gold); border-color: var(--gold); color: #290d05; }
+
+main, footer { width: min(46rem, 100% - 2rem); margin-inline: auto; }
+
+article { padding-top: 2rem; scroll-margin-top: 4.5rem; }
+article + article { border-top: 2px solid var(--line); margin-top: 3rem; }
+article[hidden] + article { border-top: 0; margin-top: 0; }
+
+h1, h2 { font-family: "Cinzel", Georgia, serif; line-height: 1.25; }
+h1 { margin: 0; color: var(--gold); font-size: clamp(1.75rem, 6vw, 2.5rem); font-weight: 700; text-align: center; }
+h2 { margin: 0 0 .75rem; color: var(--pale); font-size: clamp(1.15rem, 4vw, 1.35rem); font-weight: 700; }
+.meta { margin: .5rem 0 2rem; text-align: center; color: var(--muted); }
+
+section { margin-bottom: 1.25rem; padding: 1.5rem; background: var(--panel); border: 1px solid rgba(255, 255, 255, .07); border-radius: 16px; }
+section.summary { background: var(--panel-deep); border-color: var(--gold); }
+section > :last-child { margin-bottom: 0; }
+p { margin: 0 0 .9rem; }
+ul { margin: 0 0 .9rem; padding-left: 1.25rem; }
+li { margin-bottom: .4rem; }
+li::marker { color: var(--gold); }
+strong { color: var(--pale); }
+
+table { width: 100%; border-collapse: collapse; margin: 0 0 .9rem; }
+th, td { padding: .6rem .5rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { color: var(--gold); font-weight: 600; }
+
+footer { padding: 1.5rem 0 3rem; text-align: center; color: var(--muted); font-size: .95rem; }
+
+@media (max-width: 34rem) {
+  section { padding: 1.15rem; border-radius: 12px; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tr { display: block; padding: .6rem 0; border-bottom: 1px solid var(--line); }
+  td { display: block; padding: .1rem 0; border: 0; }
+  td:first-child { color: var(--pale); font-weight: 600; }
+}
+
+@media print {
+  body { background: #fff; color: #000; }
+  .languages, .skip, footer a { display: none; }
+  section { background: none; border: 0; padding: 0; break-inside: avoid; }
+  h1, h2, strong, th, td:first-child, a { color: #000; }
+}
